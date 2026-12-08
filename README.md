@@ -1,6 +1,34 @@
 # Sistema de Gestión de Inventario
 
-Aplicación web full-stack para la gestión de productos y transacciones de inventario, desarrollada como parte de una evaluación técnica de conocimientos. La arquitectura se basa en microservicios con un backend en .NET y un frontend en Angular.
+Aplicación web **full-stack** para gestionar productos y transacciones de inventario (compras y ventas con control de stock). Se desarrolló como evaluación técnica de Angular y .NET, con una arquitectura de **microservicios**.
+
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4) ![Angular](https://img.shields.io/badge/Angular-frontend-DD0031) ![SQL Server](https://img.shields.io/badge/SQL%20Server-base%20de%20datos-CC2927)
+
+## Qué puede hacer
+
+- **Productos:** crear, editar y eliminar, con listado paginado.
+- **Transacciones de compra y venta:** cada movimiento suma o resta stock; si se edita o elimina una transacción, el stock se **revierte y recalcula** automáticamente.
+- **Validaciones de negocio** en el backend: tipo de transacción válido, producto existente y **stock suficiente** antes de vender.
+- **Listados con filtros dinámicos** y paginación en el frontend.
+
+## Arquitectura
+
+```
+Angular (frontend/inventario-app)
+   │  HTTP
+   ├── ProductService      (.NET 8, API REST de productos)
+   └── TransactionService  (.NET 8, API REST de transacciones)
+            │  consulta stock y precio vía HttpClient
+            └── ProductService
+Ambos servicios → SQL Server (InventarioDB)
+```
+
+| Carpeta | Contenido |
+|---|---|
+| `backend/ProductService` | API de productos (controladores, modelos y acceso a datos) |
+| `backend/TransactionService` | API de transacciones; se comunica con ProductService para validar y actualizar el stock |
+| `frontend/inventario-app` | Aplicación Angular (componentes y servicios) |
+| `Script SQL Base de datos.txt` | Script para crear las tablas |
 
 ---
 
@@ -23,8 +51,8 @@ Sigue estos pasos para configurar el proyecto por primera vez.
 ### 1. Clonar el Repositorio
 
 
-git clone <URL_DE_TU_REPOSITORIO>
-cd <NOMBRE_DE_LA_CARPETA_DEL_PROYECTO>
+git clone https://github.com/el-vite/fullstack-inventario.git
+cd fullstack-inventario
 
 
 ### 2. Configurar la Base de Datos
